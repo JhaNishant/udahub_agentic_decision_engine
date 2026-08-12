@@ -1,0 +1,19 @@
+# Capability evidence
+
+This page connects each customer support behavior to the code that performs it, the automated check that protects it, a command that can be run locally, and a safe saved artifact where one is useful.
+
+| Behavior | Implementation | Automated check | Run it | Saved evidence |
+|---|---|---|---|---|
+| Deterministic customer and support data | `agentic/database.py`, `data/external/*.jsonl` | `test_bootstrap_creates_required_tables_and_fourteen_articles` | `python 03_agentic_app.py --bootstrap` | Executed `cultpass_database_setup.ipynb` and `udahub_database_setup.ipynb` |
+| Fourteen diverse support articles and direct retrieval | `data/external/cultpass_articles.jsonl`, `agentic/tools/services.py` | `test_retrieval_covers_diverse_support_topics`, `test_semantic_retrieval_returns_relevant_login_article` | Run either setup notebook, then `pytest tests -q` | `examples/knowledge_retrieval_trace.jsonl` |
+| Custom multi agent LangGraph | `agentic/workflow.py` | `test_custom_graph_and_project_paths_have_no_external_or_prebuilt_dependency` | `python 03_agentic_app.py --ticket "I cannot log in" --inspect` | `examples/session_trace.json` |
+| Intake, classifier, knowledge, supervisor, operations, resolution, escalation, and memory nodes | `agentic/workflow.py`, `agentic/agents/decision.py` | Graph route, escalation, operations, and memory tests in `tests/test_support_system.py` | `python 03_agentic_app.py --demo` | `examples/demo_trace.jsonl` |
+| Article grounded response and confidence threshold | `agentic/agents/decision.py`, `agentic/workflow.py` | Retrieval, successful resolution, no match escalation, and unsupported citation rejection tests | `python scripts/run_live_smoke.py` | `examples/live_smoke_report.json` |
+| FastMCP search, customer context, and subscription tools | `agentic/tools/mcp_server.py`, `agentic/tools/gateway.py`, `agentic/tools/services.py` | `test_fastmcp_gateway_exposes_the_real_customer_tool`, `test_tools_validate_errors_and_subscription_action` | `pytest tests -q` | `examples/demo_trace.jsonl` |
+| Safe operations and human handoffs | `agentic/tools/services.py`, `agentic/workflow.py` | Refund, blocked account, missing customer, failed action, urgent complex, and low confidence tests | `python scripts/run_live_smoke.py` | `examples/live_smoke_report.json` |
+| Session and cross session memory | `agentic/runtime.py`, `agentic/workflow.py`, `data/models/udahub.py` | `test_running_runtime_reuses_thread_context_and_inspection`, `test_long_term_memory_is_recalled_from_new_session` | `python scripts/run_live_smoke.py` | `examples/session_trace.json`, `examples/live_smoke_report.json` |
+| Structured searchable observability and secret redaction | `agentic/observability.py` | `test_events_are_structured_and_searchable`, `test_logs_redact_api_key_shaped_values_and_live_configuration_is_safe` | `python 03_agentic_app.py --ticket "Please pause my subscription" --inspect` | `examples/demo_trace.jsonl` |
+| Multi channel routing comparison | `scripts/evaluate_routing.py` | The evaluation runs deterministically as part of the verification command set | `python scripts/evaluate_routing.py` | Printed standard and conservative routing metrics |
+| Root only project hygiene | `agentic/config.py`, `.gitignore`, `.env.example` | `test_custom_graph_and_project_paths_have_no_external_or_prebuilt_dependency` | `git check-ignore .env data/core/udahub.db` | This page and the root README |
+
+The live smoke command always writes a report. A passed report contains every named scenario; a failed report identifies its exact safe error class and stage, without representing offline checks as live proof. It records routes, confidence, article titles, tool names, outcomes, and memory counts. It deliberately excludes customer email addresses, ticket text, model responses, and API credentials.

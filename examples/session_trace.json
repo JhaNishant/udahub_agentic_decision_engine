@@ -1,0 +1,6 @@
+{
+  "thread_id": "demo_login",
+  "messages": ["customer", "intake_context_agent", "classifier_agent", "knowledge_agent", "supervisor_agent", "resolution_agent", "persist_memory_agent"],
+  "tool_usage": [],
+  "outcome": "resolved"
+}

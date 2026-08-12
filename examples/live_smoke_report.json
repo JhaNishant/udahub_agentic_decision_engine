@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "scenarios": [
+    {
+      "scenario": "login_resolution",
+      "route": "resolution",
+      "confidence": 0.7243,
+      "cited_article_titles": [
+        "How to Handle Login Issues?"
+      ],
+      "tool_names": [
+        "lookup_customer_context"
+      ],
+      "outcome": "resolved",
+      "memory_count": 0,
+      "escalation_reason": null
+    },
+    {
+      "scenario": "reservation_lookup",
+      "route": "resolution",
+      "confidence": 0.7997,
+      "cited_article_titles": [
+        "When a Reservation Confirmation Is Missing",
+        "QR Code Entry at an Experience"
+      ],
+      "tool_names": [
+        "lookup_customer_context"
+      ],
+      "outcome": "resolved",
+      "memory_count": 0,
+      "escalation_reason": null
+    },
+    {
+      "scenario": "subscription_pause",
+      "route": "resolution",
+      "confidence": 1.0,
+      "cited_article_titles": [
+        "How to Cancel or Pause a Subscription",
+        "Reactivating a Paused Subscription"
+      ],
+      "tool_names": [
+        "manage_subscription"
+      ],
+      "outcome": "resolved",
+      "memory_count": 0,
+      "escalation_reason": null
+    },
+    {
+      "scenario": "unsupported_request",
+      "route": "escalation",
+      "confidence": 0.1967,
+      "cited_article_titles": [
+        "App Performance and Loading Problems",
+        "How to Handle Login Issues?",
+        "Blocked Account Support"
+      ],
+      "tool_names": [],
+      "outcome": "escalated",
+      "memory_count": 0,
+      "escalation_reason": "Escalate because the request is unrelated to CultPass services and no sufficiently relevant knowledge article was found. A human specialist should determine whether the request can be redirected to an appropriate building-maintenance contact."
+    },
+    {
+      "scenario": "memory_seed",
+      "route": "resolution",
+      "confidence": 0.7243,
+      "cited_article_titles": [
+        "How to Handle Login Issues?"
+      ],
+      "tool_names": [
+        "lookup_customer_context"
+      ],
+      "outcome": "resolved",
+      "memory_count": 1,
+      "escalation_reason": null
+    },
+    {
+      "scenario": "memory_recall",
+      "route": "resolution",
+      "confidence": 0.7953,
+      "cited_article_titles": [
+        "How to Handle Login Issues?"
+      ],
+      "tool_names": [
+        "lookup_customer_context"
+      ],
+      "outcome": "resolved",
+      "memory_count": 2,
+      "escalation_reason": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"name": "login", "text": "I cannot login because my password reset email is missing.", "expected_route": "resolution"},
+  {"name": "pause", "text": "Please pause my subscription.", "expected_route": "operations"},
+  {"name": "unknown", "text": "Repair my apartment elevator.", "expected_route": "escalation"}
+]

@@ -1,0 +1,4 @@
+{"confidence":0.87,"event":"final_outcome","outcome":"resolved","route":"resolution","scenario":"password_reset","tool_count":0}
+{"confidence":0.81,"event":"final_outcome","outcome":"resolved","route":"resolution","scenario":"reservation_lookup","tool_count":1}
+{"confidence":0.78,"event":"final_outcome","outcome":"resolved","route":"resolution","scenario":"subscription_pause","tool_count":2}
+{"confidence":0.14,"event":"final_outcome","outcome":"escalated","route":"escalation","scenario":"unsupported_request","tool_count":0}
